@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Chess Board</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="game-container">
+    <header class="game-header">
+      <button id="backBtn" class="back-btn">← Back to Home</button>
+      <h1 class="game-title">♟ Chess Game</h1>
+      <div class="turn-indicator">
+        <span id="currentPlayer">White's Turn</span>
+      </div>
+    </header>
+    <div class="board-section">
+      <div class="board-container">
+        <div class="board" id="chessBoard"></div>
+      </div>
+      <div class="controls">
+        <button id="restartBtn" class="restart-btn">Restart Game</button>
+        <div class="captured-pieces">
+          <div class="captured-white">
+            <span>Captured by Black:</span>
+            <div id="whiteCaptured"></div>
+          </div>
+          <div class="captured-black">
+            <span>Captured by White:</span>
+            <div id="blackCaptured"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div id="checkmateModal" class="modal">
+    <div class="modal-content">
+      <span id="closeModal" class="close">&times;</span>
+      <h2 id="modalTitle"></h2>
+      <button id="modalRestartBtn" class="restart-btn">Restart Game</button>
+    </div>
+  </div>
+  <script src="chess.js"></script>
+  <script>
+    document.getElementById('backBtn').onclick = function() {
+      window.location.href = 'homepage/index.html';
+    };
+
+    // Update turn indicator
+    function updateTurnIndicator() {
+      const turn = currentPlayer === 'white' ? 'White' : 'Black';
+      document.getElementById('currentPlayer').textContent = `${turn}'s Turn`;
+    }
+
+    // Override renderBoard to update UI
+    const originalRenderBoard = renderBoard;
+    renderBoard = function() {
+      originalRenderBoard();
+      updateTurnIndicator();
+      updateCapturedPieces();
+    };
+
+    // Function to update captured pieces
+    function updateCapturedPieces() {
+      const whiteCapturedDiv = document.getElementById('whiteCaptured');
+      const blackCapturedDiv = document.getElementById('blackCaptured');
+      whiteCapturedDiv.innerHTML = '';
+      blackCapturedDiv.innerHTML = '';
+
+      capturedByWhite.forEach(piece => {
+        const pieceSpan = document.createElement('span');
+        pieceSpan.textContent = pieces[piece];
+        pieceSpan.style.fontSize = '1.5em';
+        pieceSpan.style.margin = '0 2px';
+        whiteCapturedDiv.appendChild(pieceSpan);
+      });
+
+      capturedByBlack.forEach(piece => {
+        const pieceSpan = document.createElement('span');
+        pieceSpan.textContent = pieces[piece];
+        pieceSpan.style.fontSize = '1.5em';
+        pieceSpan.style.margin = '0 2px';
+        blackCapturedDiv.appendChild(pieceSpan);
+      });
+    }
+
+    // Initial update
+    updateTurnIndicator();
+  </script>
+</body>
+</html>

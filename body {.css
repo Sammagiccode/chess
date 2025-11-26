@@ -1,0 +1,51 @@
+body {
+  min-height: 100vh;
+  margin: 0;
+  background: linear-gradient(135deg, #2c3e50 0%, #b58863 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Segoe UI', Arial, sans-serif;
+  color: #fff;
+}
+.container {
+  background: rgba(44,62,80,0.92);
+  padding: 48px 32px 32px 32px;
+  border-radius: 18px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.25);
+  text-align: center;
+  max-width: 400px;
+}
+h1 {
+  font-size: 2.5em;
+  margin-bottom: 0.2em;
+  letter-spacing: 2px;
+}
+p {
+  font-size: 1.2em;
+  margin-bottom: 2em;
+  color: #f3e6c4;
+}
+.btn {
+  display: inline-block;
+  padding: 16px 36px;
+  font-size: 1.2em;
+  background: #5c4037;
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+  cursor: pointer;
+  transition: background 0.2s;
+  text-decoration: none;
+  margin: 0 8px;
+}
+.btn:hover {
+  background: #7d5a3a;
+}
+.chess-emoji {
+  font-size: 2.2em;
+  margin-bottom: 0.5em;
+  display: block;
+}
